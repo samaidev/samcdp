@@ -1,4 +1,4 @@
-v1.4.11
-SamCDP-1.4.11-windows-amd64-setup.exe
-10745343
-6b4433243e9608774f6570945e6790309951a1ef344b8ace3fd7de9bb6084098
+v1.4.13-windows-amd64-setup.exe
+SamCDP-1.4.13-windows-amd64-setup.exe.exe
+10746757
+619728ef25931354800394d1dae148db71b1bc6efbd8cb75c3ca967d4a85c506
