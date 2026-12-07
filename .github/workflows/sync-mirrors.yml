@@ -1,6 +1,6 @@
 # sync-release-mirrors: Release 发布后自动——
 #   1) 从最新统一发布取安装包资产, 重算 manifest.txt 并提交回本仓库 (GitHub raw 清单立即生效)
-#   2) HuggingFace dataset 镜像 (gasschina/samcdp_r): 删仓重建, latest-only
+#   2) HuggingFace dataset 镜像 (mojoz/samcdp_r): 删仓重建, latest-only
 #   3) ModelScope dataset 镜像 (zhuqingshui168/samcdp_r): 同步上传 + 清理旧版 exe
 # 镜像执行 latest-only 策略: 只保留当前最新安装包, 真实文件名原样上传。
 # 凭证全部走仓库 Secrets: HF_TOKEN / MS_TOKEN (未配置则自动跳过对应渠道)。
@@ -76,7 +76,7 @@ jobs:
             git push
           fi
 
-      - name: Sync to HuggingFace (gasschina/samcdp_r, latest-only)
+      - name: Sync to HuggingFace (mojoz/samcdp_r, latest-only)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
@@ -87,7 +87,7 @@ jobs:
           import os
           from huggingface_hub import HfApi
           api = HfApi(token=os.environ['HF_TOKEN'])
-          repo, fname = 'gasschina/samcdp_r', os.environ['FNAME']
+          repo, fname = 'mojoz/samcdp_r', os.environ['FNAME']
           try:
               api.delete_repo(repo_id=repo, repo_type='dataset')
           except Exception as e:
