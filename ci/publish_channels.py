@@ -271,12 +271,20 @@ def main() -> int:
             continue  # 校验文件随产物一起上传，但不写入 catalog
         rel = f"{version_dir}/{f.name}"
         hf_url = ms_url = ""
+        # [fix 2026-12-08] 单文件上传失败不再中断整链（曾因 gasschina xet/LFS 403
+        # 卡死 catalog 更新）：告警后继续，catalog 写入 GitHub 主渠道。
         if os.environ.get("HF_TOKEN"):
-            hf_url = upload_hf(f, rel, hf_repo)
-            print(f"[publish] HF ok: {hf_url}")
+            try:
+                hf_url = upload_hf(f, rel, hf_repo)
+                print(f"[publish] HF ok: {hf_url}")
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::HF upload failed for {f.name}: {e}")
         if os.environ.get("MS_TOKEN"):
-            ms_url = upload_ms(f, rel, ms_repo)
-            print(f"[publish] MS ok: {ms_url}")
+            try:
+                ms_url = upload_ms(f, rel, ms_repo)
+                print(f"[publish] MS ok: {ms_url}")
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::MS upload failed for {f.name}: {e}")
         plat = detect_platform(f.name, args.platform)
         if plat:
             update_catalog(catalog_path, args.product, args.version,
