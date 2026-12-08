@@ -198,8 +198,8 @@ jobs:
       - name: Stage files for ISCC
         shell: pwsh
         run: |
-          Copy-Item exe/samcdp-windows-amd64.exe cdpclient.exe
-          Get-Item cdpclient.exe | Select-Object Name, Length
+          Copy-Item exe/samcdp-windows-amd64.exe samcdp.exe
+          Get-Item samcdp.exe | Select-Object Name, Length
 
       - name: Locate Inno Setup (ISCC)
         id: iscc
