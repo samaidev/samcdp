@@ -15,6 +15,12 @@ GitHub Actions 与 wei 构建机共用同一份脚本，保证公开仓 / 私密
 """
 from __future__ import annotations
 
+# [fix 2026-12-08] 必须在 import huggingface_hub 之前设置：gasschina 等 dataset 的
+# xet-write-token 端点 403（xet 后端不可用），setdefault 在函数内太晚（hf_api 模块
+# 导入时就固化了 xet 开关）。模块顶层设置对可用仓无副作用。
+import os as _os
+_os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+
 import argparse
 import base64
 import hashlib
