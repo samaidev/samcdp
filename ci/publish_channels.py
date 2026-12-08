@@ -44,6 +44,9 @@ def upload_hf(file_path: Path, path_in_repo: str, repo: str) -> str:
     """上传到 HF dataset 仓，返回 resolve 直链。repo 形如 <account>/<product>-releases。"""
     from huggingface_hub import HfApi
 
+    # [fix 2026-12-08] gasschina 仓的 xet-write-token 端点 403（xet 后端对该 dataset
+    # 不可用），强制走经典上传路径。对可用仓无副作用。
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
     api = HfApi(token=os.environ["HF_TOKEN"])
     api.create_repo(repo_id=repo, repo_type="dataset", exist_ok=True, private=False)
     api.upload_file(
