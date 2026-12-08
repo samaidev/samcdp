@@ -5,7 +5,7 @@
 #ifndef MyAppVersion
 #define MyAppVersion "1.0.0"
 #endif
-#define MyAppPublisher "AIWeber2"
+#define MyAppPublisher "samai.cc"
 #define MyAppExeName "samcdp.exe"
 
 [Setup]
@@ -43,11 +43,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "startup"; Description: "开机启动"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-#ifexist "samcdp.exe"
 Source: "samcdp.exe"; DestDir: "{app}"; Flags: ignoreversion
-#else
-Source: "cdpclient.exe"; DestDir: "{app}"; Flags: ignoreversion
-#endif
 Source: "appicon.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "aitun-client.exe"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 
