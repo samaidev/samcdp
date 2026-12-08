@@ -29,13 +29,23 @@ type Config struct {
 
 var cfg *Config
 
-// configDir 返回 cdpclient 配置目录
+// configDir 返回 samcdp 配置目录（旧版叫 cdpclient，改名后做一次性迁移）
 func configDir() string {
 	base := os.Getenv("APPDATA")
 	if base == "" {
 		base, _ = os.UserConfigDir()
 	}
-	return filepath.Join(base, "cdpclient")
+	dir := filepath.Join(base, "samcdp")
+	// 旧版配置迁移：cdpclient -> samcdp（只搬一次，搬完删旧目录）
+	legacy := filepath.Join(base, "cdpclient")
+	if legacy != dir {
+		if _, err := os.Stat(legacy); err == nil {
+			if _, err2 := os.Stat(dir); err2 != nil {
+				_ = os.Rename(legacy, dir)
+			}
+		}
+	}
+	return dir
 }
 
 func initConfig() {
