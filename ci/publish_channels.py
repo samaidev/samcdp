@@ -292,10 +292,17 @@ def main() -> int:
             print(f"[publish] catalog updated: {args.product}/{plat} <- {f.name}")
 
     # catalog.json 本身也推到本产品的 MS/HF 仓，保证任一渠道可引导
+    # （非致命：HF 仓写入受限时告警即可，catalog 主渠道是 samai.cc/GitHub）
     if os.environ.get("HF_TOKEN"):
-        upload_hf(catalog_path, "catalog.json", hf_repo)
+        try:
+            upload_hf(catalog_path, "catalog.json", hf_repo)
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::catalog.json HF 上传失败（不中断）: {e}")
     if os.environ.get("MS_TOKEN"):
-        upload_ms(catalog_path, "catalog.json", ms_repo)
+        try:
+            upload_ms(catalog_path, "catalog.json", ms_repo)
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::catalog.json MS 上传失败（不中断）: {e}")
 
     # 回写统一 catalog 仓（GitHub Contents API）
     catalog_repo = cat0["channels"]["github"]["catalog_repo"]
