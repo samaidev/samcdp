@@ -226,6 +226,9 @@ func (p *CDPProxy) handle(w http.ResponseWriter, r *http.Request) {
 		r.URL.Path = "/"
 	}
 
+	// 移除转发给后端 Chrome 的 token 查询参数（见 stripTokenQuery）。
+	stripTokenQuery(r)
+
 	// WebSocket 或 HTTP 透传
 	if isWebSocketUpgrade(r) {
 		p.proxyWebSocket(w, r, targetURL)
@@ -587,6 +590,21 @@ func checkToken(r *http.Request) bool {
 		return true
 	}
 	return false
+}
+
+// stripTokenQuery 从转发给后端 Chrome 的 URL 中移除鉴权 token 查询参数。
+//
+// 背景：DevTools WebSocket 握手对非空 query 串敏感——Chrome 159 在收到
+// /devtools/<type>/<id>?token=... 时，握手虽被上游放行（返回 101），但随后
+// 会静默丢弃该连接上的 CDP 命令，表现为「握手成功、发命令无回包」。
+// 鉴权统一走 Authorization: Bearer 头；?token= 仅用于 /api 管理接口。
+// 透传前剥离 token，使 query / header / 无凭证三种连法都能正常双向通信。
+func stripTokenQuery(r *http.Request) {
+	q := r.URL.Query()
+	if q.Has("token") {
+		q.Del("token")
+		r.URL.RawQuery = q.Encode()
+	}
 }
 
 func (p *CDPProxy) countTabs(profileName string) int {

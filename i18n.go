@@ -154,7 +154,7 @@ var i18nMap = map[string]map[Lang]string{
         "docs.dVersion":    {"zh": "获取 Chrome 版本信息", "en": "Get Chrome version info"},
         "docs.dList":       {"zh": "列出所有标签页（CDP 原生格式）", "en": "List all tabs (native CDP format)"},
         "docs.dNewCDP":     {"zh": "CDP 原生打开标签页（Chrome 154 需 PUT）。注意：走 CDP 透传打开的标签不受 close_after 管理，请自行负责关闭", "en": "Open a tab via native CDP (Chrome 154 needs PUT). Note: tabs opened through CDP passthrough are NOT managed by close_after — close them yourself"},
-        "docs.dWS":         {"zh": "WebSocket 连接到 CDP DevTools 协议", "en": "WebSocket connection to the CDP DevTools protocol"},
+        "docs.dWS":         {"zh": "WebSocket 连接到 CDP DevTools 协议；鉴权请用 Authorization: Bearer 头，勿把 token 拼进 WS 地址 query（Chrome 握手后会静默丢弃命令）", "en": "WebSocket connection to the CDP DevTools protocol; authenticate via the Authorization: Bearer header — do NOT put the token in the WS URL query (Chrome silently drops commands after handshake)"},
         "docs.examplesH":   {"zh": "快速接入示例", "en": "Quick Start Example"},
         "docs.pyTitle":     {"zh": "Python 接入示例", "en": "Python example"},
         "docs.copied":      {"zh": "已复制", "en": "Copied"},

@@ -261,7 +261,7 @@ h1{color:#ff8c00;font-size:24px;margin-bottom:8px}
 <div class="endpoint">
 <span class="method WS">WS</span>
 <div>
-<div class="path">/agent-1/devtools/page/TAB_ID?token=TOKEN</div>
+<div class="path">/agent-1/devtools/page/TAB_ID</div>
 <div class="desc">` + t("docs.dWS") + `</div>
 </div>
 </div>
